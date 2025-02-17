@@ -1,0 +1,196 @@
+ignore_id,user_id,user_name,reputation,silver_badges,gold_badges,tags,stack_link
+0,22656,Jon Skeet,1501073,9285,888,0,https://stackoverflow.com/users/22656/jon-skeet
+1,6309,VonC,1325265,4711,563,0,https://stackoverflow.com/users/6309/vonc
+2,1144035,Gordon Linoff,1270051,690,61,0,https://stackoverflow.com/users/1144035/gordon-linoff
+3,100297,Martijn Pieters,1122422,4212,320,0,https://stackoverflow.com/users/100297/martijn-pieters
+4,157882,BalusC,1108862,3648,376,0,https://stackoverflow.com/users/157882/balusc
+5,157247,T.J. Crowder,1074565,2002,199,0,https://stackoverflow.com/users/157247/t-j-crowder
+6,23354,Marc Gravell,1063033,2624,273,1,https://stackoverflow.com/users/23354/marc-gravell
+7,29407,Darin Dimitrov,1038940,3316,275,0,https://stackoverflow.com/users/29407/darin-dimitrov
+8,115145,CommonsWare,1006954,2437,193,0,https://stackoverflow.com/users/115145/commonsware
+9,893,Greg Hewgill,993433,1180,192,0,https://stackoverflow.com/users/893/greg-hewgill
+10,19068,Quentin,943664,1263,132,0,https://stackoverflow.com/users/19068/quentin
+11,17034,Hans Passant,941705,1749,149,0,https://stackoverflow.com/users/17034/hans-passant
+12,34397,SLaks,887519,1940,181,0,https://stackoverflow.com/users/34397/slaks
+13,3732271,akrun,887281,580,38,0,https://stackoverflow.com/users/3732271/akrun
+14,95810,Alex Martelli,881863,1245,174,0,https://stackoverflow.com/users/95810/alex-martelli
+15,14860,paxdiablo,881653,1612,241,0,https://stackoverflow.com/users/14860/paxdiablo
+16,190597,unutbu,879879,1844,195,0,https://stackoverflow.com/users/190597/unutbu
+17,2901002,jezrael,862861,1427,102,0,https://stackoverflow.com/users/2901002/jezrael
+18,61974,Mark Byers,838406,1615,201,0,https://stackoverflow.com/users/61974/mark-byers
+19,5445,Christian C. Salvadó,827506,928,184,1,https://stackoverflow.com/users/5445/christian-c-salvad%c3%b3
+20,218196,Felix Kling,816590,1108,180,0,https://stackoverflow.com/users/218196/felix-kling
+21,20862,Ignacio Vazquez-Abrams,798804,1361,160,0,https://stackoverflow.com/users/20862/ignacio-vazquez-abrams
+22,19563,CB Bailey,792159,644,107,0,https://stackoverflow.com/users/19563/cb-bailey
+23,548225,anubhava,785286,595,67,0,https://stackoverflow.com/users/548225/anubhava
+24,1491895,Barmar,781310,545,56,0,https://stackoverflow.com/users/1491895/barmar
+25,23283,JaredPar,754913,1261,151,0,https://stackoverflow.com/users/23283/jaredpar
+26,13302,marc_s,754638,1377,184,0,https://stackoverflow.com/users/13302/marc-s
+27,15168,Jonathan Leffler,754140,947,145,0,https://stackoverflow.com/users/15168/jonathan-leffler
+28,335858,Sergey Kalinichenko,726669,1149,85,0,https://stackoverflow.com/users/335858/sergey-kalinichenko
+29,106224,BoltClock,723799,1423,165,0,https://stackoverflow.com/users/106224/boltclock
+30,139985,Stephen C,718956,845,95,0,https://stackoverflow.com/users/139985/stephen-c
+31,816620,jfriend00,707506,1042,103,0,https://stackoverflow.com/users/816620/jfriend00
+32,69083,Guffa,700422,752,110,0,https://stackoverflow.com/users/69083/guffa
+33,571407,JB Nizet,691805,1253,93,0,https://stackoverflow.com/users/571407/jb-nizet
+34,1048572,Bergi,664640,1016,161,0,https://stackoverflow.com/users/1048572/bergi
+35,88656,Eric Lippert,660159,1257,184,0,https://stackoverflow.com/users/88656/eric-lippert
+36,217408,Günter Zöchbauer,657536,2058,232,0,https://stackoverflow.com/users/217408/g%c3%bcnter-z%c3%b6chbauer
+37,939860,Erwin Brandstetter,657162,1138,157,0,https://stackoverflow.com/users/939860/erwin-brandstetter
+38,53114,Gumbo,655369,791,112,0,https://stackoverflow.com/users/53114/gumbo
+39,13249,Nick Craver,630469,1303,138,0,https://stackoverflow.com/users/13249/nick-craver
+40,3832970,Wiktor Stribiżew,626942,496,41,0,https://stackoverflow.com/users/3832970/wiktor-stribi%c5%bcew
+41,18393,cletus,625117,919,169,0,https://stackoverflow.com/users/18393/cletus
+42,505088,David Heffernan,613053,1110,45,0,https://stackoverflow.com/users/505088/david-heffernan
+43,279627,Sven Marnach,601889,961,123,0,https://stackoverflow.com/users/279627/sven-marnach
+44,104349,Daniel Roseman,599628,904,68,0,https://stackoverflow.com/users/104349/daniel-roseman
+45,209103,Frank van Puffelen,599141,888,85,0,https://stackoverflow.com/users/209103/frank-van-puffelen
+46,203907,Bozho,597124,1072,147,0,https://stackoverflow.com/users/203907/bozho
+47,9951,Bite code,596863,309,117,0,https://stackoverflow.com/users/9951/bite-code
+48,65863,Remy Lebeau,596683,500,36,0,https://stackoverflow.com/users/65863/remy-lebeau
+49,70604,Pascal Thivent,570385,1069,140,0,https://stackoverflow.com/users/70604/pascal-thivent
+50,65358,Reed Copsey,564461,1181,80,0,https://stackoverflow.com/users/65358/reed-copsey
+51,20860,Bill Karwin,562448,700,87,0,https://stackoverflow.com/users/20860/bill-karwin
+52,9021,nickf,546085,658,198,0,https://stackoverflow.com/users/9021/nickf
+53,1968,Konrad Rudolph,545658,958,140,0,https://stackoverflow.com/users/1968/konrad-rudolph
+54,1187415,Martin R,539815,1271,97,0,https://stackoverflow.com/users/1187415/martin-r
+55,18936,bobince,536479,671,110,0,https://stackoverflow.com/users/18936/bobince
+56,341994,matt,535315,931,93,0,https://stackoverflow.com/users/341994/matt
+57,57695,Peter Lawrey,533560,769,82,0,https://stackoverflow.com/users/57695/peter-lawrey
+58,12950,tvanfosson,532515,700,102,0,https://stackoverflow.com/users/12950/tvanfosson
+59,1126841,chepner,531440,584,76,0,https://stackoverflow.com/users/1126841/chepner
+60,148870,Amber,526763,639,88,0,https://stackoverflow.com/users/148870/amber
+61,224671,kennytm,523374,1095,110,0,https://stackoverflow.com/users/224671/kennytm
+62,476,deceze,522209,797,88,0,https://stackoverflow.com/users/476/deceze
+63,1863229,Tim Biegeleisen,521629,315,30,0,https://stackoverflow.com/users/1863229/tim-biegeleisen
+64,3681880,Suragch,511936,1415,337,0,https://stackoverflow.com/users/3681880/suragch
+65,34509,Johannes Schaub - litb,507065,917,131,0,https://stackoverflow.com/users/34509/johannes-schaub-litb
+66,87234,GManNickG,503973,502,53,0,https://stackoverflow.com/users/87234/gmannickg
+67,367273,NPE,500485,966,114,0,https://stackoverflow.com/users/367273/npe
+68,1583,Oded,499082,893,102,0,https://stackoverflow.com/users/1583/oded
+69,119963,Cascabel,496982,381,75,0,https://stackoverflow.com/users/119963/cascabel
+70,31671,alex,490333,889,204,0,https://stackoverflow.com/users/31671/alex
+71,179910,Jerry Coffin,490218,649,83,0,https://stackoverflow.com/users/179910/jerry-coffin
+72,1256452,torek,488539,741,69,0,https://stackoverflow.com/users/1256452/torek
+73,16417,Paolo Bergantino,488454,521,82,0,https://stackoverflow.com/users/16417/paolo-bergantino
+74,596781,Kerrek SB,477150,897,93,0,https://stackoverflow.com/users/596781/kerrek-sb
+75,67579,willeM_ Van Onsem,477150,897,93,0,https://stackoverflow.com/users/67579/willem-van-onsem
+76,771848,alecxe,477150,897,93,0,https://stackoverflow.com/users/771848/alecxe
+77,734069,Nicol Bolas,477150,897,93,0,https://stackoverflow.com/users/734069/nicol-bolas
+78,922184,Mysticial,477150,897,93,0,https://stackoverflow.com/users/922184/mysticial
+79,223092,Mark Longair,477150,897,93,0,https://stackoverflow.com/users/223092/mark-longair
+80,95592,Matthew Rankin,461167,127,39,0,https://stackoverflow.com/users/95592/matthew-rankin
+81,284240,Tim Schmelter,460158,710,77,0,https://stackoverflow.com/users/284240/tim-schmelter
+82,263693,Stephen Cleary,456687,710,77,1,https://stackoverflow.com/users/263693/stephen-cleary
+83,227665,codaddict,455152,499,83,0,https://stackoverflow.com/users/227665/codaddict
+84,73226,Martin Smith,453406,769,95,1,https://stackoverflow.com/users/73226/martin-smith
+85,187606,Pekka,449525,984,148,0,https://stackoverflow.com/users/187606/pekka
+86,45375,mklement0,438313,701,68,0,https://stackoverflow.com/users/45375/mklement0
+87,1271826,Rob,437682,836,74,0,https://stackoverflow.com/users/1271826/rob
+88,50079,Jon,437444,753,84,0,https://stackoverflow.com/users/50079/jon
+89,479863,mu is too short,434695,858,71,0,https://stackoverflow.com/users/479863/mu-is-too-short
+90,27535,gbn,432321,599,83,0,https://stackoverflow.com/users/27535/gbn
+91,155423,Shepmaster,431049,1238,111,0,https://stackoverflow.com/users/155423/shepmaster
+92,55159,Quassnoi,425481,626,93,0,https://stackoverflow.com/users/55159/quassnoi
+93,256196,Bohemian,425083,599,100,0,https://stackoverflow.com/users/256196/bohemian
+94,33708,Mehrdad Afshari,422036,860,92,0,https://stackoverflow.com/users/33708/mehrdad-afshari
+95,276052,aioobe,421040,827,114,0,https://stackoverflow.com/users/276052/aioobe
+96,1705598,icza,417817,1004,75,0,https://stackoverflow.com/users/1705598/icza
+97,3043,Joel Coehoorn,415921,578,114,0,https://stackoverflow.com/users/3043/joel-coehoorn
+98,4279,jfs,414395,1027,205,0,https://stackoverflow.com/users/4279/jfs
+99,182668,Pointy,413757,594,62,0,https://stackoverflow.com/users/182668/pointy
+100,28804,mipadi,410762,535,90,0,https://stackoverflow.com/users/28804/mipadi
+101,440558,Some programmer dude,409216,413,36,0,https://stackoverflow.com/users/440558/some-programmer-dude
+102,1288,Bill the Lizard,405795,572,211,0,https://stackoverflow.com/users/1288/bill-the-lizard
+103,21234,skaffman,403501,824,96,0,https://stackoverflow.com/users/21234/skaffman
+104,4909087,cs95,402613,736,104,0,https://stackoverflow.com/users/4909087/cs95
+105,104891,CrazyCoder,402115,1017,182,0,https://stackoverflow.com/users/104891/crazycoder
+106,138475,Pascal MARTIN,401042,663,81,0,https://stackoverflow.com/users/138475/pascal-martin
+107,9530,Adam Rosenfield,400364,523,101,0,https://stackoverflow.com/users/9530/adam-rosenfield
+108,28169,unwind,399881,487,64,0,https://stackoverflow.com/users/28169/unwind
+109,541136,Aaron Hall,395175,412,91,0,https://stackoverflow.com/users/541136/aaron-hall
+110,704848,EdChum,394099,834,203,0,https://stackoverflow.com/users/704848/edchum
+111,1221571,Eran,393866,720,56,0,https://stackoverflow.com/users/1221571/eran
+112,85371,sehe,393144,467,47,0,https://stackoverflow.com/users/85371/sehe
+113,10661,S.Lott,391872,518,82,0,https://stackoverflow.com/users/10661/s-lott
+114,267,Lasse V. Karlsen,391446,646,106,0,https://stackoverflow.com/users/267/lasse-v-karlsen
+115,3962914,Ronak Shah,389055,169,20,0,https://stackoverflow.com/users/3962914/ronak-shah
+116,114251,Arun P Johny,388316,531,68,0,https://stackoverflow.com/users/114251/arun-p-johny
+117,216074,poke,387825,590,80,0,https://stackoverflow.com/users/216074/poke
+118,1447675,Nina Scholz,386654,362,26,0,https://stackoverflow.com/users/1447675/nina-scholz
+119,7432,Bryan Oakley,386020,571,53,0,https://stackoverflow.com/users/7432/bryan-oakley
+120,589924,ikegami,385965,282,17,0,https://stackoverflow.com/users/589924/ikegami
+121,77567,rob mayoff,385700,832,69,0,https://stackoverflow.com/users/77567/rob-mayoff
+122,560648,Lightness Races in Orbit,385204,664,77,0,https://stackoverflow.com/users/560648/lightness-races-in-orbit
+123,276101,polygenelubricants,383766,566,129,0,https://stackoverflow.com/users/276101/polygenelubricants
+124,895245,Ciro Santilli OurBigBook.com,383140,1312,117,0,https://stackoverflow.com/users/895245/ciro-santilli-ourbigbook-com
+125,139459,Sarfraz,382776,559,82,0,https://stackoverflow.com/users/139459/sarfraz
+126,263525,Denys Séguret,382168,810,90,0,https://stackoverflow.com/users/263525/denys-s%c3%a9guret
+127,14343,Ned Batchelder,375654,580,77,0,https://stackoverflow.com/users/14343/ned-batchelder
+128,1240268,Andy Hayden,375585,638,108,0,https://stackoverflow.com/users/1240268/andy-hayden
+129,501557,templatetypedef,372832,942,111,0,https://stackoverflow.com/users/501557/templatetypedef
+130,3597276,Michael Benjamin,371361,613,110,0,https://stackoverflow.com/users/3597276/michael-benjamin
+131,9515207,CertainPerformance,370869,349,55,0,https://stackoverflow.com/users/9515207/certainperformance
+132,149392,sepp2k,370212,680,56,0,https://stackoverflow.com/users/149392/sepp2k
+133,2988,Jörg W Mittag,369478,453,79,0,https://stackoverflow.com/users/2988/j%c3%b6rg-w-mittag
+134,2225682,falsetru,369164,763,66,0,https://stackoverflow.com/users/2225682/falsetru
+135,143305,Dirk is no longer here,368271,664,58,0,https://stackoverflow.com/users/143305/dirk-is-no-longer-here
+136,908494,abarnert,365807,622,54,0,https://stackoverflow.com/users/908494/abarnert
+137,215945,Mark Rajcok,364697,500,114,0,https://stackoverflow.com/users/215945/mark-rajcok
+138,224132,Peter Cordes,364563,713,49,0,https://stackoverflow.com/users/224132/peter-cordes
+139,413501,Ladislav Mrnka,364319,665,60,0,https://stackoverflow.com/users/413501/ladislav-mrnka
+140,2016562,Gabriele Mariotti,364045,1001,109,0,https://stackoverflow.com/users/2016562/gabriele-mariotti
+141,166749,Fred Foo,363627,760,79,0,https://stackoverflow.com/users/166749/fred-foo
+142,674039,wim,362836,663,109,0,https://stackoverflow.com/users/674039/wim
+143,171456,Carol Skelly,362500,735,91,0,https://stackoverflow.com/users/171456/carol-skelly
+0,68587,John Kugelman,361739,548,69,0,https://stackoverflow.com/users/68587/john-kugelman
+1,415784,Sarfaraz Nawaz,361522,678,120,0,https://stackoverflow.com/users/415784/sarfaraz-nawaz
+2,118068,Marc B,360732,431,43,0,https://stackoverflow.com/users/118068/marc-b
+3,26428,Dennis Williamson,360153,381,95,0,https://stackoverflow.com/users/26428/dennis-williamson
+4,139010,Matt Ball,359876,653,102,0,https://stackoverflow.com/users/139010/matt-ball
+5,4883,readonly,355674,206,109,0,https://stackoverflow.com/users/4883/readonly
+6,151292,James McNellis,355079,928,75,0,https://stackoverflow.com/users/151292/james-mcnellis
+7,73070,Joey,354606,700,87,0,https://stackoverflow.com/users/73070/joey
+8,487339,DSM,353199,601,67,0,https://stackoverflow.com/users/487339/dsm
+9,34211,Andrew Hare,351536,647,75,0,https://stackoverflow.com/users/34211/andrew-hare
+10,5459839,trincot,350345,271,36,0,https://stackoverflow.com/users/5459839/trincot
+11,938089,Rob W,349062,807,87,0,https://stackoverflow.com/users/938089/rob-w
+12,3153,Brian R. Bondy,347316,602,128,0,https://stackoverflow.com/users/3153/brian-r-bondy
+13,992484,MadProgrammer,347244,241,22,0,https://stackoverflow.com/users/992484/madprogrammer
+14,16883,Michael Borgwardt,346327,487,80,0,https://stackoverflow.com/users/16883/michael-borgwardt
+15,94197,Andy E,344595,480,86,0,https://stackoverflow.com/users/94197/andy-e
+16,222908,Daniel Vassallo,344361,512,72,0,https://stackoverflow.com/users/222908/daniel-vassallo
+17,70393,karim79,342655,418,67,0,https://stackoverflow.com/users/70393/karim79
+18,131527,ghostdog74,342463,263,60,0,https://stackoverflow.com/users/131527/ghostdog74
+19,605744,Tomasz Nurkiewicz,340783,711,71,0,https://stackoverflow.com/users/605744/tomasz-nurkiewicz
+20,5190,Vinko Vrsalovic,340341,340,55,0,https://stackoverflow.com/users/5190/vinko-vrsalovic
+21,12711,Michael Burr,340238,548,52,0,https://stackoverflow.com/users/12711/michael-burr
+22,6782,Alnitak,339856,418,71,0,https://stackoverflow.com/users/6782/alnitak
+23,4124317,ImportanceOfBeingErnest,339350,730,60,0,https://stackoverflow.com/users/4124317/importanceofbeingernest
+24,642706,Basil Bourque,338845,925,122,0,https://stackoverflow.com/users/642706/basil-bourque
+25,18771,Tomalak,338248,546,68,0,https://stackoverflow.com/users/18771/tomalak
+26,519413,Rory McCrossan,337600,320,41,0,https://stackoverflow.com/users/519413/rory-mccrossan
+27,20670,Tim Pietzcker,336238,518,59,0,https://stackoverflow.com/users/20670/tim-pietzcker
+28,69755,Brian Campbell,332886,366,59,0,https://stackoverflow.com/users/69755/brian-campbell
+29,135152,OMG Ponies,332631,534,85,0,https://stackoverflow.com/users/135152/omg-ponies
+30,51816,Joan Venge,331112,495,223,0,https://stackoverflow.com/users/51816/joan-venge
+31,1560062,zero323,330203,977,108,0,https://stackoverflow.com/users/1560062/zero323
+32,829571,assylias,328659,676,83,0,https://stackoverflow.com/users/829571/assylias
+33,2887218,jcalz,328628,437,29,0,https://stackoverflow.com/users/2887218/jcalz
+34,34088,Aaron Digulla,328634,623,110,0,https://stackoverflow.com/users/34088/aaron-digulla
+35,507674,Niet the Dark Absol,324650,473,85,0,https://stackoverflow.com/users/507674/niet-the-dark-absol
+36,96100,Tim Down,324597,460,76,0,https://stackoverflow.com/users/96100/tim-down
+37,398670,Craig Ringer,324531,732,79,0,https://stackoverflow.com/users/398670/craig-ringer
+38,131872,camickr,324128,173,21,0,https://stackoverflow.com/users/131872/camickr
+39,46058,Jakub Narębski,323622,225,66,0,https://stackoverflow.com/users/46058/jakub-nar%c4%99bski
+40,7964527,BENY,323306,174,22,0,https://stackoverflow.com/users/7964527/beny
+41,113716,user113716,322502,453,64,0,https://stackoverflow.com/users/113716/user113716
+42,24181,Greg,321698,376,54,0,https://stackoverflow.com/users/24181/greg
+43,187690,AnT stands with Russia,320551,540,43,0,https://stackoverflow.com/users/187690/ant-stands-with-russia
+44,12855,SilentGhost,319691,310,67,0,https://stackoverflow.com/users/12855/silentghost
+45,1226963,rmaddy,318824,544,44,0,https://stackoverflow.com/users/1226963/rmaddy
+46,298479,ThiefMaster,318518,603,85,0,https://stackoverflow.com/users/298479/thiefmaster
+47,965051,adeneo,318252,404,29,0,https://stackoverflow.com/users/965051/adeneo
+48,807126,Doug Stevenson,317542,454,36,0,https://stackoverflow.com/users/807126/doug-stevenson
+49,208809,Gordon,317029,546,76,0,https://stackoverflow.com/users/208809/gordon
+50,1259510,JohnnyHK,311955,629,69,0,https://stackoverflow.com/users/1259510/johnnyhk
