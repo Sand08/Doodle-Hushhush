@@ -47,8 +47,8 @@ def extract_github_link(profile_url):
         return None
 
 # Define your input and output CSV file paths
-input_csv = '/Users/sandeepsharma/Desktop/bdp-oct24-exam-bdp_oct24_group2/code/GitHub/Merged_Users.csv'   # CSV file containing profile URLs in a column named "url"
-output_csv = 'output.csv' # CSV file where results will be written
+input_csv = '/Users/sandeepsharma/Downloads/new_stack.csv'   # CSV file containing profile URLs in a column named "url"
+output_csv = 'git_data_url.csv' # CSV file where results will be written
 
 with open(input_csv, 'r', newline='', encoding='utf-8') as infile, \
      open(output_csv, 'a', newline='', encoding='utf-8') as outfile:

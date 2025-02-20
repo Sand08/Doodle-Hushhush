@@ -5,7 +5,7 @@ import time
 import os
 import csv
 
-df = pd.read_csv("/Users/sandeepsharma/Desktop/bdp-oct24-exam-bdp_oct24_group2/GitLinks_plswork.csv")
+df = pd.read_csv("/Users/sandeepsharma/Desktop/bdp-oct24-exam-bdp_oct24_group2/git_data_url_only.csv")
 # Extract GitHub usernames from the URLs
 df["github_username"] = df["github_url"].dropna().apply(lambda url: url[19:] if isinstance(url, str) else None)
 
@@ -74,7 +74,7 @@ print(f'Length of user data fetched: {len(user_data)}')
 print(user_data)
 
 # Output file path
-output_file_path = "Github_data.csv"
+output_file_path = "New_Github_data.csv"
 
 # Check if file exists
 file_exists = os.path.isfile(output_file_path)
