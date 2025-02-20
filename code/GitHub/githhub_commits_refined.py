@@ -17,7 +17,7 @@ EXCLUDED_KEYWORDS = [
 # Get all public repositories of the user
 repos_url = f"{API_BASE_URL}/users/{GITHUB_USERNAME}/repos"
 repos_response = requests.get(repos_url, headers=HEADERS).json()
-print(repos_response)
+print(repos_response) 
 commits_by_user = {}
 total_commits = 0
 
