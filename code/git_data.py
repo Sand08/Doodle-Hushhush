@@ -47,9 +47,6 @@ def extract_github_link(stackoverflow_link):
     except Exception as e:
         print(f"Error fetching GitHub link from {query}: {e}")
         return "Not Found"
-    
-
-
 
 def view_users():
     with utilities.cursor_handler(utilities.con) as cur:
@@ -59,9 +56,6 @@ def view_users():
             print(row)
 
     return None
-
-
-
 
 with utilities.cursor_handler(utilities.con) as cur:
     try:
