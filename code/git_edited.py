@@ -97,6 +97,7 @@ with utilities.cursor_handler(utilities.con) as cur:
         print("Error:", e)
 
 view_users()
+
 # Clean up and close the browser once done
 driver.quit()
 
