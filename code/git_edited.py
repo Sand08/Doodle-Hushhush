@@ -5,6 +5,19 @@ from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.chrome.service import Service
 import utilities
 import sqlite3
+import requests
+import ast
+
+BASE_URL = "https://api.github.com"
+# Optionally, include your GitHub Personal Access Token for higher rate limits
+TOKEN = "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"  # Replace with your token or set to None
+
+# Headers with Authorization if Token is available
+HEADERS = {"Authorization": f"token {TOKEN}"} if TOKEN else {}
+
+top_languages = ["Java", "Python", "JavaScript (TypeScript)", "C#", "Go (Golang)"]
+
+
 
 path = r"C:\Users\Varsha\OneDrive\Desktop\Binhvu\chromedriver-win64\chromedriver.exe"
 # Set up the Selenium WebDriver
@@ -61,6 +74,32 @@ def view_users():
     return None
 
 
+def repo_details(username):
+    """Fetch repository details for a user."""
+    url = f"{BASE_URL}/users/{username}/repos"
+    response = requests.get(url, headers=HEADERS)
+
+    if response.status_code == 200:
+        data = response.json()
+        total_stars = 0
+        total_forks = 0
+        glanguages = set()
+        for repo in data:
+            stargazers = repo["stargazers_count"]
+            glanguage = repo["language"]
+            forks = repo["forks_count"]
+            total_stars += stargazers
+            total_forks += forks
+            if glanguage:
+                glanguages.add(glanguage)
+                count_languages = len(set(top_languages).intersection(glanguages))
+        return total_stars, count_languages, total_forks
+    else:
+        print(f"Error fetching repositories for {username}: {response.status_code}")
+        return 0,0,0
+
+
+
 
 
 with utilities.cursor_handler(utilities.con) as cur:
@@ -76,10 +115,24 @@ with utilities.cursor_handler(utilities.con) as cur:
             flag, git_lnk = extract_github_link(each[-1])
 
             if flag:
+
+                username = git_lnk[19:]
+                url = f"{BASE_URL}/users/{username}"
+                response = requests.get(url, headers=HEADERS)
+
+                if response.status_code == 200:
+                    data = response.json()
+                    stargazers, languages, forks = repo_details(username)
+                    print("data got for languages from func: ",languages)
+                    name, twitter_handle, email, followers, repos = data.get("name", "Not available"),data.get("twitter_username", "Not available"),data.get("email", "Not available"), data.get("followers", 0),data.get("public_repos", 0) 
+                else:
+                    print(f"Error fetching data for {username}: {response.status_code}")
+                    name, twitter_handle, email, followers, repos,stargazers,languages,forks = "Error","Error","Error",0,0,0,0,0
+
                 # Write the file
                 with utilities.cursor_handler(utilities.con) as cur:
                     try:
-                        query = (f"SELECT USERID FROM GITHUB_USER")
+                        query = (f"SELECT USERID FROM GITHUB_USER WHERE USERID = {each[0]}")
                         rows = utilities.db_select(cur, query)
                     except:
                         rows=[]
@@ -88,7 +141,7 @@ with utilities.cursor_handler(utilities.con) as cur:
                         print(f'{each[0]} already exists in the table')
                     else:
                         print(f"Inserting {each[0]} and {git_lnk} into GITHUB_USER table")
-                        query = f"INSERT INTO GITHUB_USER(USERID,GITHUB_LINK) VALUES ({each[0]}, '{git_lnk}')"
+                        query = f"INSERT INTO GITHUB_USER VALUES ({each[0]}, '{username}', '{name}', '{twitter_handle}', '{email}', {followers}, {repos},{stargazers},{languages},{forks},'{git_lnk}')"
                         utilities.insert_db(cur, query)
             else:
                 continue
