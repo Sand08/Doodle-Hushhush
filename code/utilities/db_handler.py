@@ -10,7 +10,6 @@ def cursor_handler(con):
     con.commit()
 
 def insert_db(cur, query):
-    print("inserting with query :", query)
     cur.execute(query)
 
 def db_select(cur, query):

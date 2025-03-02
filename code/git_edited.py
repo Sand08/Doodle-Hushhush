@@ -37,10 +37,6 @@ def accept_cookies(driver):
     except Exception as e:
         print("No cookie banner found.")
 
-# Initialize the Selenium Chrome driver.
-# Make sure that the chromedriver is installed and in your PATH.
-
-driver = webdriver.Chrome()
 
 
 def extract_github_link(stackoverflow_link):
@@ -56,10 +52,16 @@ def extract_github_link(stackoverflow_link):
                 (By.XPATH, '//a[@rel="me" and contains(@href, "github.com")]')
             )
         )
-        return True, github_element.get_attribute('href')
+
+        flag = True
+        git = github_element.get_attribute('href')
+        
     except Exception as e:
         print(f"Error fetching GitHub link from {stackoverflow_link}: {e}")
-        return False, "Not Found"
+        flag = False
+        git = "Not Found"
+    
+    return flag, git
     
 
 
@@ -115,34 +117,32 @@ with utilities.cursor_handler(utilities.con) as cur:
             flag, git_lnk = extract_github_link(each[-1])
 
             if flag:
-
                 username = git_lnk[19:]
-                url = f"{BASE_URL}/users/{username}"
+                url = f"{BASE_URL}/users/{username}`"
                 response = requests.get(url, headers=HEADERS)
 
                 if response.status_code == 200:
                     data = response.json()
                     stargazers, languages, forks = repo_details(username)
-                    print("data got for languages from func: ",languages)
                     name, twitter_handle, email, followers, repos = data.get("name", "Not available"),data.get("twitter_username", "Not available"),data.get("email", "Not available"), data.get("followers", 0),data.get("public_repos", 0) 
                 else:
                     print(f"Error fetching data for {username}: {response.status_code}")
                     name, twitter_handle, email, followers, repos,stargazers,languages,forks = "Error","Error","Error",0,0,0,0,0
 
                 # Write the file
-                with utilities.cursor_handler(utilities.con) as cur:
-                    try:
-                        query = (f"SELECT USERID FROM GITHUB_USER WHERE USERID = {each[0]}")
-                        rows = utilities.db_select(cur, query)
-                    except:
-                        rows=[]
-                    
-                    if len(rows)>0:
-                        print(f'{each[0]} already exists in the table')
-                    else:
-                        print(f"Inserting {each[0]} and {git_lnk} into GITHUB_USER table")
-                        query = f"INSERT INTO GITHUB_USER VALUES ({each[0]}, '{username}', '{name}', '{twitter_handle}', '{email}', {followers}, {repos},{stargazers},{languages},{forks},'{git_lnk}')"
-                        utilities.insert_db(cur, query)
+
+                try:
+                    query = (f"SELECT USERID FROM GITHUB_USER WHERE USERID = {each[0]}")
+                    rows = utilities.db_select(cur, query)
+                except:
+                    rows=[]
+                
+                if len(rows)>0:
+                    print(f'{each[0]} already exists in the table')
+                else:
+                    print(f"Inserting {each[0]} and {git_lnk} into GITHUB_USER table")
+                    query = f"INSERT INTO GITHUB_USER VALUES ({each[0]}, '{username}', '{name}', '{twitter_handle}', '{email}', {followers}, {repos},{stargazers},{languages},{forks},'{git_lnk}')"
+                    utilities.insert_db(cur, query)
             else:
                 continue
 

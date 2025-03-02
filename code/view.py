@@ -1,6 +1,7 @@
 import utilities
 
 with utilities.cursor_handler(utilities.con) as cur:
-        query = "DELETE FROM GITHUB_USER WHERE 'USER_ID'=6309"
-        cur.execute(query)
-        print("Deleted the rows in Github_user")
+        query = "select * from STACKOVERFLOW_USER"
+        rows = utilities.db_select(cur,query)
+        print("length of the database", len(rows))
+        print(rows)
