@@ -3,8 +3,9 @@ import utilities
 import pandas as pd
 import numpy as np
 
+
 def shortlisting_candidates():
-    model_path = r'code\rf_model.pkl'
+    model_path = r'rf_model.pkl'
     #Loaing my random forest model
     print("Loading the random forest model... ")
     with open(model_path, "rb") as f:
@@ -46,6 +47,9 @@ def shortlisting_candidates():
             username = selected_candidates.iloc[i][12]
             email_id = selected_candidates.iloc[i][-1]
             password = (selected_candidates.iloc[i][12] +'@'+ '123').replace(' ','')
-            query = f'INSERT INTO CANDIDATE_CREDENTIALS VALUES ({userid},"{email_id}","{username}","{password}")'
+            final_submit = False
+            query = f'INSERT INTO CANDIDATE_CREDENTIALS VALUES ({userid},"{email_id}","{username}","{password}","candidate",{final_submit})'
             utilities.insert_db(cur,query)
             print(f'Inserted {email_id} into the database')
+    
+shortlisting_candidates()
