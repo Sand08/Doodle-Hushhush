@@ -48,8 +48,10 @@ def shortlisting_candidates():
             email_id = selected_candidates.iloc[i][-1]
             password = (selected_candidates.iloc[i][12] +'@'+ '123').replace(' ','')
             final_submit = False
-            query = f'INSERT INTO CANDIDATE_CREDENTIALS VALUES ({userid},"{email_id}","{username}","{password}","candidate",{final_submit})'
+            invite = None
+            query = f'INSERT INTO CANDIDATE_CREDENTIALS VALUES ({userid},"{email_id}","{username}","{password}","candidate",{final_submit},NULL)'
             utilities.insert_db(cur,query)
             print(f'Inserted {email_id} into the database')
+    return ("DATABASE UPDATED")
     
 shortlisting_candidates()
