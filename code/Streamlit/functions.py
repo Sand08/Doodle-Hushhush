@@ -42,7 +42,7 @@ class Stackoverflow_user:
 
 
 class Stackoverflow:
-    def __init__(self):
+    def __init__(self,database):
         self.collective_tags = {
         "Google Cloud Collective": ["google-cloud-platform", "gcp", "firebase", "bigquery", "google-cloud-functions"],
         "AWS Collective": ["aws", "amazon-web-services", "aws-lambda", "s3", "ec2"],
@@ -61,6 +61,7 @@ class Stackoverflow:
         self.options = Options()
         self.driver = webdriver.Chrome(service=self.service)
         self.url = "https://stackoverflow.com/users?page=1&tab=reputation&filter=all"
+        self.database = database
         return None
     
 
@@ -111,7 +112,7 @@ class Stackoverflow:
             with utilities.cursor_handler(utilities.con) as cur:
                 print("Inside context")
                 try:
-                    query = f"SELECT * FROM STACKOVERFLOW_USER WHERE USERID = {s_user.uid} AND PAGE_NUMBER = {page_num}"
+                    query = f"SELECT * FROM {self.database} WHERE USERID = {s_user.uid} AND PAGE_NUMBER = {page_num}"
                     rows = utilities.db_select(cur, query)
                 except:
                     rows = []
@@ -120,7 +121,7 @@ class Stackoverflow:
                     continue
                 else:
                     print("Inserting User")
-                    query = f"INSERT INTO STACKOVERFLOW_USER VALUES ({s_user.uid}, '{s_user.name}', {s_user.reputation}, {s_user.silver_badges}, {s_user.gold_badges}, {s_user.tags_count}, '{s_user.link}',{page_num})"
+                    query = f"INSERT INTO {self.database} VALUES ({s_user.uid}, '{s_user.name}', {s_user.reputation}, {s_user.silver_badges}, {s_user.gold_badges}, {s_user.tags_count}, '{s_user.link}',{page_num})"
                     utilities.insert_db(cur, query)
 
             s_user.display()
@@ -131,7 +132,7 @@ class Stackoverflow:
 
     def view_stack_users(self):
         with utilities.cursor_handler(utilities.con) as cur:
-            query = "SELECT * FROM STACKOVERFLOW_USER"
+            query = f"SELECT * FROM {self.database}"
             rows = utilities.db_select(cur, query)
             for row in rows:
                 print(row)
@@ -156,7 +157,7 @@ class Github_user:
 
 
 class Github:
-    def __init__(self):
+    def __init__(self,database):
         #GITHUB FUNCTIONS
         self.BASE_URL = "https://api.github.com"
         # Optionally, include your GitHub Personal Access Token for higher rate limits
@@ -166,6 +167,7 @@ class Github:
         self.top_languages = ["Java", "Python", "JavaScript (TypeScript)", "C#", "Go (Golang)"]
         self.service = Service(chrome_path)
         self.driver = webdriver.Chrome(service=self.service)
+        self.database = database
         pass
 
 
@@ -194,7 +196,7 @@ class Github:
 
     def view_git_users(self):
         with utilities.cursor_handler(utilities.con) as cur:
-            query = "SELECT * FROM GITHUB_USER"
+            query = f"SELECT * FROM {self.database}"
             rows = utilities.db_select(cur, query)
             for row in rows:
                 print(row)
@@ -250,7 +252,7 @@ class Github:
         GUSERS = []         
         with utilities.cursor_handler(utilities.con) as cur:
             try:
-                query = (f"SELECT USERID,STACKOVERFLOW_LINK FROM STACKOVERFLOW_USER")
+                query = (f"SELECT USERID,STACKOVERFLOW_LINK FROM {self.database}")
                 file_data = utilities.db_select(cur, query)
                 print("Data from stack table in database: ")
                 print(file_data)
@@ -274,7 +276,7 @@ class Github:
 
             for g_user in GUSERS:
                 try:
-                    query = (f"SELECT USERID FROM GITHUB_USER WHERE USERID = {each[0]}")
+                    query = (f"SELECT USERID FROM {self.database} WHERE USERID = {each[0]}")
                     rows = utilities.db_select(cur, query)
                 except:
                     rows=[]
@@ -282,8 +284,8 @@ class Github:
                 if len(rows)>0:
                     print(f'{g_user.userid} already exists in the table')
                 else:
-                    print(f"Inserting {g_user.userid} and {g_user.gitlnk} into GITHUB_USER table")
-                    query = f"INSERT INTO GITHUB_USER VALUES ({g_user.userid}, '{g_user.username}', '{g_user.name}', '{g_user.twitter_handle}', '{g_user.email}', {g_user.followers}, {g_user.repos},{g_user.stars},{g_user.languages},{g_user.forks},'{g_user.gitlnk}')"
+                    print(f"Inserting {g_user.userid} and {g_user.gitlnk} into {self.database} table")
+                    query = f"INSERT INTO {self.database} VALUES ({g_user.userid}, '{g_user.username}', '{g_user.name}', '{g_user.twitter_handle}', '{g_user.email}', {g_user.followers}, {g_user.repos},{g_user.stars},{g_user.languages},{g_user.forks},'{g_user.gitlnk}')"
                     utilities.insert_db(cur, query)
 
 

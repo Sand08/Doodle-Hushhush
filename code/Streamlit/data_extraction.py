@@ -16,17 +16,17 @@ def stack_scraping(Stack):
     Stack.driver.quit()
 
 
-def start_Scraping():
-    Stack = Stackoverflow()
+def start_Scraping(sdatabase,gdatabase):
+    Stack = Stackoverflow(sdatabase)
     stack_scraping(Stack)
     Stack.view_stack_users()
 
     #Getting github data
-    Git = Github()
+    Git = Github(gdatabase)
     Git.git_data_into_db()
     Git.driver.quit()
     Git.view_git_users
 
 
 if __name__ == "__main__":
-    start_Scraping()
+    start_Scraping("STACKOVERFLOW_USER","GITHUB_USER")

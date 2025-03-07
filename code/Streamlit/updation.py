@@ -6,8 +6,14 @@ choice = int(input("Please enter your choice as per what you wish to perform:\n1
 
 
 if choice == 1:
-    start_Scraping()
+    sdatabase = "STACKOVERFLOW_USER"
+    gdatabase = "GITHUB_USER"
+    start_Scraping(sdatabase,gdatabase)
     print("New Candidates have been added to the database")
 else:
+    sdatabase = "TRAIN_SU"
+    gdatabase = "TRAIN_GU"
+    start_Scraping(sdatabase,gdatabase)
+    print("New Candidates have been added to the database")
     model_train()
     print("Model has been updated")
