@@ -108,7 +108,7 @@ def check_login(username,password):
                     if (USERS["FINAL_SUBMIT"][i]== 1):
                         st.error("You have already attempted the coding challenge.")
                         return
-                    elif (datetime.now()- datetime.strptime(USERS["INVITE_DATE"][i], "%Y-%m-%d %H:%M:%S")).total_seconds() > 100:
+                    elif (datetime.now()- datetime.strptime(USERS["INVITE_DATE"][i], "%Y-%m-%d %H:%M:%S")).total_seconds() > 259200:
                         st.error("Your coding challenge has expired")
                         return
                     else:

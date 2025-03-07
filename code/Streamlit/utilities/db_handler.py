@@ -28,10 +28,20 @@ def db_setup(cur):
             print(f"table {eachTable} exists")
         except sqlite3.OperationalError as error:
             if "no such table" in str(error):
-                columnQuery = "(" + (",").join(allColumns) + ")"
-                cur.execute(f"CREATE TABLE {eachTable} {columnQuery}")
-                print()
-                print("table created")
+                print(eachTable)
+                if eachTable == "models":
+                    columnQuery = """
+                                    CREATE TABLE IF NOT EXISTS models (
+                                         ID INTEGER PRIMARY KEY AUTOINCREMENT,MODEL_NAME TEXT,MODEL_BLOB BLOB,ACCURACY FLOAT,PRECISION FLOAT, RECALL FLOAT, F1_SCORE FLOAT, TN INT, FP INT,FN INT, TP INT,DATE DATE
+                                     )
+                                 """
+                    cur.execute(columnQuery)
+                    print("Table created")
+                else:
+                    columnQuery = "(" + (",").join(allColumns) + ")"
+                    cur.execute(f"CREATE TABLE {eachTable} {columnQuery}")
+                    print()
+                    print("table created")
 
 if __name__ == "__main__":
     from table_metadata import con, tableList

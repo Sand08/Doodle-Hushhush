@@ -5,12 +5,11 @@ import numpy as np
 
 
 def shortlisting_candidates():
-    model_path = r'rf_model.pkl'
-    #Loaing my random forest model
-    print("Loading the random forest model... ")
-    with open(model_path, "rb") as f:
-        rf_model = pickle.load(f)
-    print("Model Loaded")
+    #Using model from database
+    with utilities.cursor_handler(utilities.con) as cur:
+        models = utilities.db_select(cur,"SELECT MODEL_BLOB FROM models")
+        rf_model = pickle.loads(models[0][0])
+        print("Model Loaded")
 
     #Reading from the database
     print("Retrieving Data from Database..")
@@ -34,12 +33,13 @@ def shortlisting_candidates():
 
     #Preparing the credentials database
     selected = df[df['SHORTLISTED']==1]
+    print(len(selected))
     # Get missing columns from df
     missing_columns = [col for col in combined_df.columns if col not in selected.columns]
     selected_candidates = selected.join(combined_df[missing_columns], how="left")
 
     #print(selected_candidates.columns)
-    selected_candidates['test_email_id'] = ['teamleoeaton@gmail.com','sandeepsharma2096@gmail.com','aikyasirakumar04@gmail.com','shreyank2100@gmail.com','varshasowrirajan2@gmail.com']
+    selected_candidates['test_email_id'] = ['teamleoeaton@gmail.com','sandeepsharma2096@gmail.com','aikyasirakumar04@gmail.com','shreyank2100@gmail.com','varshasowrirajan2@gmail.com','sandeep.sharmatopper@gmail.com','doesntmatter@gmail.com']
     #Preparing credentials for these candidates
     with utilities.cursor_handler(utilities.con) as cur:
         for i in range(len(selected_candidates)):
@@ -52,6 +52,6 @@ def shortlisting_candidates():
             query = f'INSERT INTO CANDIDATE_CREDENTIALS VALUES ({userid},"{email_id}","{username}","{password}","candidate",{final_submit},NULL)'
             utilities.insert_db(cur,query)
             print(f'Inserted {email_id} into the database')
-    return ("DATABASE UPDATED")
+    print("DATABASE UPDATED")
     
 shortlisting_candidates()
