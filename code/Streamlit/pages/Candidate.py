@@ -119,6 +119,7 @@ if st.button("Final Submit"):
     # st.session_state.final = True
     st.session_state.questions = False
     USERS = pd.read_sql_query("SELECT * FROM CANDIDATE_CREDENTIALS", utilities.con)
+    USERS["FINAL_SUBMIT"] = USERS["FINAL_SUBMIT"].astype(int)
     USERS.loc[USERS["USERNAME"] == username, "FINAL_SUBMIT"] = True
     USERS.to_sql("CANDIDATE_CREDENTIALS", utilities.con, if_exists="replace", index=False)
     st.success("Final submission recorded. Good luck!")

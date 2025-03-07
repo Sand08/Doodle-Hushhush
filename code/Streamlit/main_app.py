@@ -68,6 +68,7 @@ apply_custom_css()
 
 # Hard-coded user database: manager + 3 candidates
 USERS = pd.read_sql_query("SELECT * FROM CANDIDATE_CREDENTIALS", utilities.con)
+USERS["FINAL_SUBMIT"] = USERS["FINAL_SUBMIT"].astype(int)
 USERS.loc[len(USERS)] = [123445,"manager@doodle.com","manager","manager@123","manager",False,None]
 st.dataframe(USERS)
 tries = 0
@@ -100,16 +101,16 @@ def check_login(username,password):
         if st.session_state.tries <=3:
             for i in range(len(USERS)):
                 # print(USERS["INVITE_DATE"][i],"    " ,datetime.now())
-                if USERS["INVITE_DATE"][i] == None:
+                if pd.isna(USERS["INVITE_DATE"][i]):
                     USERS["INVITE_DATE"][i] = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
                 if USERS["USERNAME"][i]== username and USERS["PASSWORD"][i] == password:
                     print(USERS["FINAL_SUBMIT"][i])
-                    if ((USERS["FINAL_SUBMIT"][i] == 1) and ((datetime.now()- datetime.strptime(USERS["INVITE_DATE"][i], "%Y-%m-%d %H:%M:%S")).total_seconds() > 3)):
+                    if (USERS["FINAL_SUBMIT"][i]== 1):
                         st.error("You have already attempted the coding challenge.")
                         return
-                    # elif (datetime.now()- datetime.strptime(USERS["INVITE_DATE"][i], "%Y-%m-%d %H:%M:%S")).total_seconds() > 30000:
-                    #     st.error("Your coding challenge has expired")
-                    #     return
+                    elif (datetime.now()- datetime.strptime(USERS["INVITE_DATE"][i], "%Y-%m-%d %H:%M:%S")).total_seconds() > 100:
+                        st.error("Your coding challenge has expired")
+                        return
                     else:
                         st.session_state.logged_in = True 
                         st.session_state.user_role = USERS["ROLE"][i]

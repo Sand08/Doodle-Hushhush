@@ -1,10 +1,10 @@
 import utilities
 import pandas as pd
 
-# with utilities.cursor_handler(utilities.con) as cur:
-#         query = "DROP TABLE CANDIDATE_CREDENTIALS"
-#         cur.execute(query)
-#         print('DROPPED')
+with utilities.cursor_handler(utilities.con) as cur:
+        query = "DROP TABLE CANDIDATE_CREDENTIALS"
+        cur.execute(query)
+        print('DROPPED')
 # df = pd.read_sql_query("SELECT * FROM CANDIDATE_CREDENTIALS", utilities.con)
 # print(df.columns)
 # df.loc[len(df)] = [123445,"manager@doodle.com","manager","manager@123","manager"]
@@ -27,8 +27,8 @@ import pandas as pd
 # USERS["FINAL_SUBMIT"] = False
 
 # USERS.to_sql("CANDIDATE_CREDENTIALS", utilities.con, if_exists="replace", index=False)
-df = pd.read_sql_query("SELECT * FROM CANDIDATE_CREDENTIALS", utilities.con)
-print(df.head(7))
+# df = pd.read_sql_query("SELECT * FROM CANDIDATE_CREDENTIALS", utilities.con)
+# print(df.head(7))
 # # # import os
 # import random
 
@@ -39,5 +39,5 @@ print(df.head(7))
 
 # print(q
 # uestions)
-from datetime import datetime, timedelta
-print((datetime.now() - datetime.now()).days)
+# from datetime import datetime, timedelta
+# print((datetime.now() - datetime.now()).days)
