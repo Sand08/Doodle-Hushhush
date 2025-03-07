@@ -94,4 +94,5 @@ def model_train():
     except Exception as e:
         return f"Model failed to train: Error: {e}"
     
-model_train()
+if __name__ == "__main__":
+    model_train()

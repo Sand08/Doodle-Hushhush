@@ -111,7 +111,7 @@ class Stackoverflow:
             with utilities.cursor_handler(utilities.con) as cur:
                 print("Inside context")
                 try:
-                    query = f"SELECT * FROM TEST_SU WHERE USERID = {s_user.uid} AND PAGE_NUMBER = {page_num}"
+                    query = f"SELECT * FROM STACKOVERFLOW_USER WHERE USERID = {s_user.uid} AND PAGE_NUMBER = {page_num}"
                     rows = utilities.db_select(cur, query)
                 except:
                     rows = []
@@ -120,18 +120,18 @@ class Stackoverflow:
                     continue
                 else:
                     print("Inserting User")
-                    query = f"INSERT INTO TEST_SU VALUES ({s_user.uid}, '{s_user.name}', {s_user.reputation}, {s_user.silver_badges}, {s_user.gold_badges}, {s_user.tags_count}, '{s_user.link}',{page_num})"
+                    query = f"INSERT INTO STACKOVERFLOW_USER VALUES ({s_user.uid}, '{s_user.name}', {s_user.reputation}, {s_user.silver_badges}, {s_user.gold_badges}, {s_user.tags_count}, '{s_user.link}',{page_num})"
                     utilities.insert_db(cur, query)
 
             s_user.display()
             time.sleep(3)
-            break
+            
             
         return None
 
     def view_stack_users(self):
         with utilities.cursor_handler(utilities.con) as cur:
-            query = "SELECT * FROM TEST_SU"
+            query = "SELECT * FROM STACKOVERFLOW_USER"
             rows = utilities.db_select(cur, query)
             for row in rows:
                 print(row)
@@ -194,7 +194,7 @@ class Github:
 
     def view_git_users(self):
         with utilities.cursor_handler(utilities.con) as cur:
-            query = "SELECT * FROM TEST_GU"
+            query = "SELECT * FROM GITHUB_USER"
             rows = utilities.db_select(cur, query)
             for row in rows:
                 print(row)
@@ -250,7 +250,7 @@ class Github:
         GUSERS = []         
         with utilities.cursor_handler(utilities.con) as cur:
             try:
-                query = (f"SELECT USERID,STACKOVERFLOW_LINK FROM TEST_SU")
+                query = (f"SELECT USERID,STACKOVERFLOW_LINK FROM STACKOVERFLOW_USER")
                 file_data = utilities.db_select(cur, query)
                 print("Data from stack table in database: ")
                 print(file_data)
@@ -274,7 +274,7 @@ class Github:
 
             for g_user in GUSERS:
                 try:
-                    query = (f"SELECT USERID FROM TEST_GU WHERE USERID = {each[0]}")
+                    query = (f"SELECT USERID FROM GITHUB_USER WHERE USERID = {each[0]}")
                     rows = utilities.db_select(cur, query)
                 except:
                     rows=[]
@@ -282,8 +282,8 @@ class Github:
                 if len(rows)>0:
                     print(f'{g_user.userid} already exists in the table')
                 else:
-                    print(f"Inserting {g_user.userid} and {g_user.gitlnk} into TEST_GU table")
-                    query = f"INSERT INTO TEST_GU VALUES ({g_user.userid}, '{g_user.username}', '{g_user.name}', '{g_user.twitter_handle}', '{g_user.email}', {g_user.followers}, {g_user.repos},{g_user.stars},{g_user.languages},{g_user.forks},'{g_user.gitlnk}')"
+                    print(f"Inserting {g_user.userid} and {g_user.gitlnk} into GITHUB_USER table")
+                    query = f"INSERT INTO GITHUB_USER VALUES ({g_user.userid}, '{g_user.username}', '{g_user.name}', '{g_user.twitter_handle}', '{g_user.email}', {g_user.followers}, {g_user.repos},{g_user.stars},{g_user.languages},{g_user.forks},'{g_user.gitlnk}')"
                     utilities.insert_db(cur, query)
 
 
