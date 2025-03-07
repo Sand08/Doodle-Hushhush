@@ -39,7 +39,7 @@ def shortlisting_candidates():
     selected_candidates = selected.join(combined_df[missing_columns], how="left")
 
     #print(selected_candidates.columns)
-    selected_candidates['test_email_id'] = ['teamleoeaton@gmail.com','sandeepsharma2096@gmail.com','aikyasirakumar04@gmail.com','shreyank2100@gmail.com','varshasowrirajan2@gmail.com','sandeep.sharmatopper@gmail.com','doesntmatter@gmail.com']
+    selected_candidates['test_email_id'] = ['teamleoeaton@gmail.com','sandeepsharma2096@gmail.com','aikyasirakumar04@gmail.com','shreyank2100@gmail.com','varshasowrirajan2@gmail.com']
     #Preparing credentials for these candidates
     with utilities.cursor_handler(utilities.con) as cur:
         for i in range(len(selected_candidates)):

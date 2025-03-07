@@ -70,7 +70,7 @@ apply_custom_css()
 USERS = pd.read_sql_query("SELECT * FROM CANDIDATE_CREDENTIALS", utilities.con)
 USERS["FINAL_SUBMIT"] = USERS["FINAL_SUBMIT"].astype(int)
 USERS.loc[len(USERS)] = [123445,"manager@doodle.com","manager","manager@123","manager",False,None]
-st.dataframe(USERS)
+
 tries = 0
 # Session state for login
 if "logged_in" not in st.session_state:
