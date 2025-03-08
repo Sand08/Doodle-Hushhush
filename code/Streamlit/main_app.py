@@ -83,7 +83,7 @@ apply_custom_css()
 # Hard-coded user database: manager + 3 candidates
 USERS = pd.read_sql_query("SELECT * FROM CANDIDATE_CREDENTIALS", utilities.con)
 USERS["FINAL_SUBMIT"] = USERS["FINAL_SUBMIT"].astype(int)
-USERS.loc[len(USERS)] = [123445,"manager@doodle.com","manager","manager@123","manager",False,None,'No need']
+USERS.loc[len(USERS)] = [123445,"sandeep.sharmatopper@gmail.com","manager","manager@123","manager",False,None,'No need']
 
 tries = 0
 # Session state for login
@@ -122,7 +122,7 @@ def check_login(username,password):
                     if (USERS["FINAL_SUBMIT"][i]== 1):
                         st.error("You have already attempted the coding challenge.")
                         return
-                    elif (datetime.now()- datetime.strptime(USERS["INVITE_DATE"][i], "%Y-%m-%d %H:%M:%S")).total_seconds() > 259200:
+                    elif (datetime.now()- datetime.strptime(USERS["INVITE_DATE"][i], "%Y-%m-%d %H:%M:%S")).total_seconds() > 2:
                         st.error("Your coding challenge has expired")
                         return
                     else:

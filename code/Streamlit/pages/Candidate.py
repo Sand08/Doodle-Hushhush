@@ -6,7 +6,7 @@ import utilities
 import pandas as pd
 import os
 import random
-import time
+import email_sender
 
 # JDoodle API configuration
 JDoodle_URL = "https://api.jdoodle.com/v1/execute"
@@ -118,9 +118,33 @@ for i, question in enumerate(st.session_state.questionsList.keys()):
 if st.button("Final Submit"):
     # st.session_state.final = True
     st.session_state.questions = False
+    ES = email_sender.email_sender()
+    body = """Greetings,
+    
+    Thank you for attempting our Doodle Coding Challenge!
+    We have recieved your submission and will get back to you as soon as possible.
+    
+    
+    Yours sincerely,
+    Doodle Inc."""
+    subject = "Thank you for submitting your code"
+
+    hbody = f"""Greetings Hiring Manager,
+    
+    You have a new code submission waiting to be evaluated... 
+    Please view the Doodle Recruitment Portal to evaluate the code.
+
+
+    Yours sincerely,
+    Doodle Inc.
+    """
+    hsubject = "New Code Submission" 
     USERS = pd.read_sql_query("SELECT * FROM CANDIDATE_CREDENTIALS", utilities.con)
+    to_email = USERS.loc[USERS['USERNAME'] == username, 'EMAIL_ID'].values
+    ES.send_email(to_email,subject,body)
+    ES.send_email("sandeep.sharmatopper@gmail.com",hsubject,hbody)
     USERS["FINAL_SUBMIT"] = USERS["FINAL_SUBMIT"].astype(int)
     USERS.loc[USERS["USERNAME"] == username, "FINAL_SUBMIT"] = True
     USERS.to_sql("CANDIDATE_CREDENTIALS", utilities.con, if_exists="replace", index=False)
-    st.success("Final submission recorded. Good luck!")
+    st.success("Final submission recorded and confirmation E-mail sent. Good luck!")
     st.stop()
