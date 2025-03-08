@@ -25,7 +25,8 @@ st.markdown("<h1 class='main-title'>Candidate Evaluation</h1>", unsafe_allow_htm
 st.write("Review candidate code and approve or reject them.")
 
 USERS = pd.read_sql_query("SELECT * FROM CANDIDATE_CREDENTIALS", utilities.con)
-ES = es.email_sender()
+aES = es.email_sender()
+rES = es.email_sender()
 def makesolutions(candidate_username,value):
     file_name = f"code_solutions/{candidate_username}_solutions.json"
     with open(file_name, "w") as f:
@@ -63,18 +64,51 @@ else:
                 st.download_button("Download", data=json_data,key=f'{file}_codes')
             with col2:
                 if st.button("Approve Candidate",key=f'{file}_approve'):
-                    
-                    subject = "Your Recruitment Status"
-                    body = """Hallo again,\nWe are thrilled to welcome you to Doodle, a multimillion-euro company!\nCongratulations on being selected—we are excited to have you on board.\nFurther details regarding the next steps will be shared soon. \nStay tuned, and get ready to embark on this exciting journey with us!\n\n\nYours faithfully,\nDoodle Inc."""
-                    ES.send_email(to_email,subject,body)
-                    st.success("Approved")
+                    if matching_user["STATUS"].values[0] == "Not updated":
+                        asubject = "Your Recruitment Status"
+                        abody = f"""Hallo again {matching_user['USERNAME'].values[0]},
+
+                        We are thrilled to welcome you to Doodle, a multimillion euro company!
+                        
+                        Congratulations on being selected, we are excited to have you on board.                    
+                        Further details regarding the next steps will be shared soon.
+
+                        Stay tuned, and get ready to embark on this exciting journey with us!
+                        
+                        
+                        
+                        Yours faithfully,
+                        Doodle Inc."""
+                        aES.send_email(to_email,asubject,abody)
+                        matching_user["STATUS"] ="Approved"
+                        st.success("Approved")
+                        USERS.loc[USERS["USERNAME"] == matching_user["USERNAME"].values[0], "STATUS"] = matching_user["STATUS"].values[0]
+                        USERS.to_sql("CANDIDATE_CREDENTIALS",utilities.con,if_exists="replace",index=False)
+                    else:
+                        st.error(f"You have already sent a mail. Status: {matching_user["STATUS"].values[0]}")
 
             with col3:
                 if st.button("Reject Candidate",key=f'{file}_reject'):
-                    subject = "Your Recruitment Status"
-                    body = """Greetings,\nThank you for your interest in our company Doodle.\nAfter careful consideration, we have chosen to move forward with another candidate.\nWe appreciate your time and effort and encourage you to apply for future opportunities with us.\n\n\nYours faithfully,\nDoodle Inc."""
-                    ES.send_email(to_email,subject,body)
-                    st.error("Rejected")
+                    if matching_user["STATUS"].values[0] == "Not updated":
+                        rsubject = "Your Recruitment Status"
+                        rbody = f"""Greetings {matching_user['USERNAME'].values[0]},
+
+                        Thank you for your interest in our company Doodle.
+
+                        After careful consideration, we have chosen to move forward with another candidate.
+                        We appreciate your time and effort and encourage you to apply for future opportunities with us.
+                        
+                        
+                        
+                        Yours faithfully,
+                        Doodle Inc."""
+                        rES.send_email(to_email,rsubject,rbody)
+                        st.error("Rejected")
+                        matching_user["STATUS"] = "Rejected"
+                        USERS.loc[USERS["USERNAME"] == matching_user["USERNAME"].values[0], "STATUS"] = matching_user["STATUS"].values[0]
+                        USERS.to_sql("CANDIDATE_CREDENTIALS",utilities.con,if_exists="replace",index=False)
+                    else:
+                        st.error(f"You have already sent a mail. Status: {matching_user["STATUS"].values[0]}")
             st.markdown("----------------------------")
     else:
         st.info("No code solutions submitted yet.")

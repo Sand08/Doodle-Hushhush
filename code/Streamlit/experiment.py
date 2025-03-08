@@ -2,7 +2,7 @@ import utilities
 import pandas as pd
 
 with utilities.cursor_handler(utilities.con) as cur:
-        query = "DROP TABLE models"
+        query = "DROP TABLE CANDIDATE_CREDENTIALS"
         cur.execute(query)
         print('DROPPED')
 

@@ -36,7 +36,7 @@ def apply_custom_css():
             color: {PRIMARY_COLOR};
             font-weight: 700;
             font-size: 2.4rem;
-            margin-bottom: 1rem;
+            margin-bottom: 2rem;
         }}
         .sub-title {{
             color: {TITLE_COLOR};
@@ -59,17 +59,31 @@ def apply_custom_css():
             font-weight: 600 !important;
             padding: 0.6rem 1.2rem !important;
         }}
+        .footer {{
+                position: fixed;
+                left: 0;
+                bottom: 0;
+                width: 100%;
+                background-color: white;
+                color: black;
+                text-align: center; 
+                }} 
         </style>
         """,
         unsafe_allow_html=True
     )
+
+
+    
+    st.markdown("<div class='footer'><p>copyright @ Doodle Inc. </p></div>",unsafe_allow_html=True)
+ 
 
 apply_custom_css()
 
 # Hard-coded user database: manager + 3 candidates
 USERS = pd.read_sql_query("SELECT * FROM CANDIDATE_CREDENTIALS", utilities.con)
 USERS["FINAL_SUBMIT"] = USERS["FINAL_SUBMIT"].astype(int)
-USERS.loc[len(USERS)] = [123445,"manager@doodle.com","manager","manager@123","manager",False,None]
+USERS.loc[len(USERS)] = [123445,"manager@doodle.com","manager","manager@123","manager",False,None,'No need']
 
 tries = 0
 # Session state for login
@@ -128,7 +142,7 @@ def check_login(username,password):
                         
 def login():
     
-    st.markdown("<h1 class='main-title'>Recruitment System Login</h1>", unsafe_allow_html=True)
+    st.markdown("<h1 class='main-title'>let's DOODLE!</h1>", unsafe_allow_html=True)
     if st.session_state.tries >=3:
         st.error("You have reached the maximum login attempts. Please try again later.")
         return

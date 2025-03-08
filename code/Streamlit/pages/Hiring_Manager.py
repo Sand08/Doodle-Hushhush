@@ -12,9 +12,10 @@ if st.button("Logout", key="logout_manager"):
     st.session_state.user_role = None
     st.session_state.username = None
     st.session_state.tries=0
+    st.success("Logged Out")
     st.experimental_set_query_params = {}
     st.stop()
-
+    
 # Ensure only a logged-in manager can access
 if not st.session_state.get("logged_in") or st.session_state.get("user_role") != "manager":
     st.warning("Access denied. Please login as a hiring manager.")
