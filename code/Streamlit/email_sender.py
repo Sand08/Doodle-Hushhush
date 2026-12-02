@@ -1,3 +1,4 @@
+import os
 import smtplib
 import pandas as pd
 
@@ -6,7 +7,7 @@ import pandas as pd
 
 
 class email_sender:
-    def __init__(self, host="smtp.gmail.com", port=587, from_email="doodlehushhush@gmail.com", password="mcnqwhcssqptmpmz"):
+    def __init__(self, host="smtp.gmail.com", port=587, from_email=os.getenv("SENDER_EMAIL"), password=os.getenv("SENDER_APP_PASSWORD")):
         """
         Initializes the EmailSender class with SMTP server details.
         
