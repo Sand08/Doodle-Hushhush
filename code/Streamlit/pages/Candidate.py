@@ -10,8 +10,8 @@ import email_sender
 
 # JDoodle API configuration
 JDoodle_URL = "https://api.jdoodle.com/v1/execute"
-CLIENT_ID = "592e45912d3c19c8833defbb32436893"         # Replace with your JDoodle client ID
-CLIENT_SECRET = "20ad1bb5cc8e8dd6ea297253f5a22adb53300132b1a566637edc0a04bb17bca2" # Replace with your JDoodle client secret
+CLIENT_ID = os.getenv("JDOODLE_CLIENT_ID")
+CLIENT_SECRET = os.getenv("JDOODLE_CLIENT_SECRET")
 
 # Logout button
 if st.button("Logout", key="logout_candidate"):

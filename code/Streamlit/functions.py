@@ -161,7 +161,7 @@ class Github:
         #GITHUB FUNCTIONS
         self.BASE_URL = "https://api.github.com"
         # Optionally, include your GitHub Personal Access Token for higher rate limits
-        self.TOKEN = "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"  # Replace with your token or set to None
+        self.TOKEN = os.getenv("GITHUB_TOKEN")  # optional, set in .env for higher rate limits
         # Headers with Authorization if Token is available
         self.HEADERS = {"Authorization": f"token {self.TOKEN}"} if self.TOKEN else {}
         self.top_languages = ["Java", "Python", "JavaScript (TypeScript)", "C#", "Go (Golang)"]

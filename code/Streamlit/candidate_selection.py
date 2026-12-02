@@ -1,3 +1,4 @@
+import os
 import pickle
 import utilities
 import pandas as pd
@@ -39,7 +40,9 @@ def shortlisting_candidates():
     selected_candidates = selected.join(combined_df[missing_columns], how="left")
 
     #print(selected_candidates.columns)
-    selected_candidates['test_email_id'] = ['teamleoeaton@gmail.com','sandeepsharma2096@gmail.com','aikyasirakumar04@gmail.com','shreyank2100@gmail.com','varshasowrirajan2@gmail.com']
+    # Demo mode: invitations go to test inboxes set in TEST_EMAILS (comma-separated), not to the real candidates
+    test_emails = [e.strip() for e in os.getenv("TEST_EMAILS", "").split(",") if e.strip()]
+    selected_candidates['test_email_id'] = (test_emails * len(selected_candidates))[:len(selected_candidates)] if test_emails else None
     #Preparing credentials for these candidates
     with utilities.cursor_handler(utilities.con) as cur:
         for i in range(len(selected_candidates)):
